@@ -4,3 +4,7 @@
 button{
     cursor: pointer;
 }
+
+body{
+    @apply bg-teal-50;
+}

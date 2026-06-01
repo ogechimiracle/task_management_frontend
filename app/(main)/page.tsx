@@ -1,15 +1,18 @@
 'use client'
 import { loginApi } from "@/api/auth";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 
 
+
 export default function Home() {
+  const router = useRouter();
   const [email, setEmail] = useState<string>("")
   const [password, setPassword] = useState<string>("")
 
-  const user:any = localStorage.getItem("user");
+  const user:any = localStorage.getItem("user")||null;
 
   const login = async (e:React.FormEvent)=>{
     e.preventDefault()
@@ -23,7 +26,7 @@ export default function Home() {
           user: res.data.data
         }
         localStorage.setItem("user", JSON.stringify(tData))
-        window.location.href = "/dashboard"
+        router.push("/dashboard")
       }
       else{
         toast.error(res?.data?.message || "An error occurred during login.")
@@ -35,7 +38,7 @@ export default function Home() {
 
   useEffect(()=>{
     if(user){
-      window.location.href = "/dashboard"
+      router.push("/dashboard")
     }
   },[])
 
@@ -43,7 +46,7 @@ export default function Home() {
    <div>
       <div className="w-full h-screen flex items-center justify-center px-4 lg:px-0">
 
-        <div className="w-full lg:w-[480px] h-auto lg:h-[470px] rounded-lg border-2 bg-white shadow-sm  ">
+        <div className="w-full lg:w-[480px] h-auto lg:h-[470px] rounded-lg  bg-white shadow-lg px-3  ">
 
           <div className="py-2 px-4">
             <p>Login to access your Account</p>
@@ -62,7 +65,7 @@ export default function Home() {
               </div>
 
               <div className="py-2">
-                <Link href="">Forgot Password</Link>
+                <Link href="/forgotpassword">Forgot Password</Link>
               </div>
 
               <div className="py-2">

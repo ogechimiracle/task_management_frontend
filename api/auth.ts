@@ -12,3 +12,18 @@ export const loginApi = async (data:any)=>{
     const res = await axios.post("http://localhost:5000/api/auth/login",data)
     return res;
 }
+
+export const sendCode = async (to:string)=>{
+    const res = await axios.post("http://localhost:5000/api/auth/sendotp",{to})
+    return res
+}
+
+export const verifyCode = async (data:any)=>{
+    const res = await axios.post("http://localhost:5000/api/auth/verifyotp", data)
+    return res
+}
+
+export const resetPass = async (data: any) => {
+    const res = await axios.post("http://localhost:5000/api/auth/resetpassword", data)
+    return res
+}
