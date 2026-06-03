@@ -35,7 +35,7 @@ export default function RootLayout({
                         <SideNav/>
                     </div>
 
-                    <div className="lg:ml-[22rem]">{children}</div>
+                    <div className="lg:ml-[22rem] px-4 lg:px-8">{children}</div>
                 </div>
                 <ToastContainer />
             </body>
